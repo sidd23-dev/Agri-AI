@@ -1,0 +1,204 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Farmer Login</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'farmer/css/style.css' %}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT LOGIN SECTION -->
+
+    <div class="login-card">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-seedling"></i>
+
+            <span>AgriAI</span>
+
+        </div>
+
+        <h1>Welcome <span>Back!</span></h1>
+
+        <p class="subtitle">
+
+            Login to continue using the Smart Agricultural Assistance Platform.
+
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label>Username</label>
+
+            <div class="input-box">
+
+                <i class="fa-regular fa-user"></i>
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter Username"
+                    required>
+
+            </div>
+
+            <label>Password</label>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter Password"
+                    required>
+
+                <i
+                    class="fa-regular fa-eye"
+                    id="togglePassword"></i>
+
+            </div>
+
+            <div class="forgot">
+
+                <a href="#">Forgot Password?</a>
+
+            </div>
+
+            <button type="submit" class="login-btn">
+
+                Login
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+        </form>
+
+        <div class="divider">
+
+            <span>OR</span>
+
+        </div>
+
+      <a href="{% url 'register' %}" class="create-btn">
+    <i class="fa-solid fa-user-plus"></i>
+    Create Account
+</a>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+
+    <div class="right-section">
+
+        <div class="overlay"></div>
+
+        <div class="content">
+
+            <h1>
+
+                Bringing
+
+                <span>Nature</span>
+
+                Closer
+
+            </h1>
+
+            <p>
+
+                AI Powered Smart Agricultural Assistance Platform helping
+                farmers access government schemes, crop recommendations,
+                weather information and agricultural guidance.
+
+            </p>
+
+            <div class="plant-image">
+
+                <img src="{% static 'farmer/images/plant.png' %}" alt="Plant">
+
+            </div>
+
+            <div class="features">
+
+                <div class="feature">
+
+                    <i class="fa-solid fa-leaf"></i>
+
+                    <h3>Government Schemes</h3>
+
+                    <p>
+
+                        Find the latest subsidy and government schemes.
+
+                    </p>
+
+                </div>
+
+                <div class="feature">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <h3>Secure Login</h3>
+
+                    <p>
+
+                        Your account is protected with secure authentication.
+
+                    </p>
+
+                </div>
+
+                <div class="feature">
+
+                    <i class="fa-solid fa-robot"></i>
+
+                    <h3>AI Assistant</h3>
+
+                    <p>
+
+                        Ask farming questions anytime with AI support.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- JavaScript -->
+<script src="{% static 'farmer/js/script.js' %}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,396 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Verify Email - AgriAI</title>
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- OTP CSS -->
+    <link
+        rel="stylesheet"
+        href="{% static 'farmer/css/verify_otp.css' %}">
+
+</head>
+
+
+<body>
+
+
+    <!-- Background decoration -->
+
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+
+
+    <!-- Main Card -->
+
+    <div class="otp-container">
+
+
+        <!-- Logo -->
+
+        <div class="logo">
+
+            <i class="fa-solid fa-seedling"></i>
+
+            <span>AgriAI</span>
+
+        </div>
+
+
+        <!-- Email Icon -->
+
+        <div class="email-icon">
+
+            <i class="fa-solid fa-envelope"></i>
+
+        </div>
+
+
+        <!-- Heading -->
+
+        <h1>
+
+            Verify Your
+            <span>Email</span>
+
+        </h1>
+
+
+        <p class="description">
+
+            We have sent a 6-digit verification code
+            to your email address.
+
+        </p>
+
+
+        <!-- Email Display -->
+
+        <div class="email-display">
+
+            <i class="fa-regular fa-envelope"></i>
+
+            <span id="userEmail">
+
+                farmer@example.com
+
+            </span>
+
+        </div>
+
+
+        <!-- OTP Form -->
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            <label>
+
+                Enter 6-Digit OTP
+
+            </label>
+
+
+            <!-- OTP boxes -->
+
+            <div class="otp-inputs">
+
+                <input
+                    type="text"
+                    maxlength="1"
+                    class="otp-box"
+                    inputmode="numeric"
+                    autofocus>
+
+                <input
+                    type="text"
+                    maxlength="1"
+                    class="otp-box"
+                    inputmode="numeric">
+
+                <input
+                    type="text"
+                    maxlength="1"
+                    class="otp-box"
+                    inputmode="numeric">
+
+                <input
+                    type="text"
+                    maxlength="1"
+                    class="otp-box"
+                    inputmode="numeric">
+
+                <input
+                    type="text"
+                    maxlength="1"
+                    class="otp-box"
+                    inputmode="numeric">
+
+                <input
+                    type="text"
+                    maxlength="1"
+                    class="otp-box"
+                    inputmode="numeric">
+
+            </div>
+
+
+            <!-- Hidden OTP field -->
+
+            <input
+                type="hidden"
+                name="otp"
+                id="fullOtp">
+
+
+            <!-- Verify Button -->
+
+            <button
+                type="submit"
+                class="verify-btn">
+
+                Verify Email
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+
+        </form>
+
+
+        <!-- Resend -->
+
+        <div class="resend-section">
+
+            <p>
+
+                Didn't receive the code?
+
+            </p>
+
+            <button
+                type="button"
+                class="resend-btn">
+
+                <i class="fa-solid fa-rotate-right"></i>
+
+                Resend OTP
+
+            </button>
+
+        </div>
+
+
+        <!-- Timer -->
+
+        <div class="timer">
+
+            <i class="fa-regular fa-clock"></i>
+
+            OTP expires in
+
+            <span id="timer">
+
+                05:00
+
+            </span>
+
+        </div>
+
+
+        <!-- Back -->
+
+        <a
+            href="{% url 'register' %}"
+            class="back-link">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back to Create Account
+
+        </a>
+
+
+    </div>
+
+
+    <!-- JavaScript -->
+
+    <script>
+
+
+        /* =========================================
+           OTP INPUT
+        ========================================= */
+
+        const otpBoxes =
+            document.querySelectorAll(".otp-box");
+
+        const fullOtp =
+            document.getElementById("fullOtp");
+
+
+        otpBoxes.forEach((box, index) => {
+
+
+            box.addEventListener("input", function () {
+
+                this.value =
+                    this.value.replace(/[^0-9]/g, "");
+
+
+                if (
+                    this.value &&
+                    index < otpBoxes.length - 1
+                ) {
+
+                    otpBoxes[index + 1].focus();
+
+                }
+
+
+                updateOtp();
+
+            });
+
+
+            box.addEventListener("keydown", function (event) {
+
+                if (
+                    event.key === "Backspace" &&
+                    !this.value &&
+                    index > 0
+                ) {
+
+                    otpBoxes[index - 1].focus();
+
+                }
+
+            });
+
+        });
+
+
+        function updateOtp() {
+
+            let otp = "";
+
+            otpBoxes.forEach(function (box) {
+
+                otp += box.value;
+
+            });
+
+            fullOtp.value = otp;
+
+        }
+
+
+        /* =========================================
+           PASTE OTP
+        ========================================= */
+
+        otpBoxes[0].addEventListener(
+            "paste",
+            function (event) {
+
+                event.preventDefault();
+
+                const pasted =
+                    event.clipboardData
+                    .getData("text")
+                    .replace(/\D/g, "")
+                    .slice(0, 6);
+
+
+                pasted.split("").forEach(
+                    function (digit, index) {
+
+                        if (otpBoxes[index]) {
+
+                            otpBoxes[index].value = digit;
+
+                        }
+
+                    }
+                );
+
+
+                updateOtp();
+
+            }
+        );
+
+
+        /* =========================================
+           TIMER
+        ========================================= */
+
+        let time = 300;
+
+        const timerElement =
+            document.getElementById("timer");
+
+
+        const countdown =
+            setInterval(function () {
+
+                let minutes =
+                    Math.floor(time / 60);
+
+                let seconds =
+                    time % 60;
+
+
+                minutes =
+                    minutes.toString().padStart(2, "0");
+
+                seconds =
+                    seconds.toString().padStart(2, "0");
+
+
+                timerElement.textContent =
+                    minutes + ":" + seconds;
+
+
+                if (time <= 0) {
+
+                    clearInterval(countdown);
+
+                    timerElement.textContent =
+                        "Expired";
+
+                }
+
+
+                time--;
+
+            }, 1000);
+
+
+    </script>
+
+
+</body>
+
+</html>

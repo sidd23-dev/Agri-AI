@@ -24,7 +24,7 @@ print("MongoDB database:", MONGO_DB_NAME)
 
 
 # MongoDB connection
-client = MongoClient(MONGO_URI)
+client = MongoClient(MONGO_URI, connect=False)
 
 db = client[MONGO_DB_NAME]
 

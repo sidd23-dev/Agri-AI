@@ -1,0 +1,488 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - AgriAI</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #0b1510;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(121, 255, 178, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(46, 204, 113, 0.08) 0%, transparent 40%);
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(15, 30, 22, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(121, 255, 178, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: #79ffb2;
+            font-size: 26px;
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-profile-img {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #79ffb2;
+        }
+
+        .nav-profile-placeholder {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(121, 255, 178, 0.15);
+            border: 2px solid #79ffb2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #79ffb2;
+        }
+
+        .logout-btn {
+            background: rgba(255, 77, 77, 0.15);
+            color: #ff6b6b;
+            border: 1px solid rgba(255, 77, 77, 0.3);
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #ff6b6b;
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(255, 107, 107, 0.4);
+        }
+
+        /* MAIN DASHBOARD */
+        .dashboard-container {
+            max-width: 1200px;
+            width: 90%;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 30px;
+            flex-grow: 1;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* PROFILE CARD */
+        .profile-card {
+            background: rgba(20, 40, 30, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(121, 255, 178, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .profile-avatar-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #79ffb2;
+            box-shadow: 0 0 20px rgba(121, 255, 178, 0.3);
+        }
+
+        .avatar-placeholder {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: rgba(121, 255, 178, 0.12);
+            border: 3px solid #79ffb2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #79ffb2;
+            font-size: 50px;
+            box-shadow: 0 0 20px rgba(121, 255, 178, 0.2);
+        }
+
+        .verified-badge {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: #79ffb2;
+            color: #0b1510;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            border: 2px solid #0b1510;
+        }
+
+        .user-name {
+            font-size: 22px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .user-username {
+            font-size: 14px;
+            color: #79ffb2;
+            margin-bottom: 20px;
+        }
+
+        .info-list {
+            width: 100%;
+            text-align: left;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .info-item i {
+            color: #79ffb2;
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: #a0b0a6;
+            display: block;
+        }
+
+        .info-val {
+            font-size: 14px;
+            font-weight: 500;
+            color: #e0ece4;
+        }
+
+        /* MAIN CONTENT AREA */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, rgba(30, 70, 50, 0.7), rgba(15, 40, 25, 0.7));
+            border: 1px solid rgba(121, 255, 178, 0.25);
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-banner h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .welcome-banner h1 span {
+            color: #79ffb2;
+        }
+
+        .welcome-banner p {
+            color: #b0c4b8;
+            font-size: 15px;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: rgba(20, 40, 30, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(121, 255, 178, 0.15);
+            border-radius: 16px;
+            padding: 24px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #79ffb2;
+        }
+
+        .feature-card i {
+            font-size: 32px;
+            color: #79ffb2;
+            margin-bottom: 16px;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .feature-card p {
+            font-size: 13px;
+            color: #a0b0a6;
+            line-height: 1.5;
+        }
+
+        /* ALERT MESSAGES */
+        .messages-wrapper {
+            grid-column: 1 / -1;
+        }
+
+        .feature-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.explore-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: #79ffb2;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.feature-link:hover .feature-card {
+    border-color: #79ffb2;
+    box-shadow: 0 8px 25px rgba(121, 255, 178, 0.12);
+}
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="#" class="logo">
+            <i class="fa-solid fa-seedling"></i>
+            <span>AgriAI</span>
+        </a>
+
+        <div class="nav-user">
+            {% if user.profile_photo %}
+                <img src="{{ user.profile_photo }}" alt="User Profile" class="nav-profile-img">
+            {% else %}
+                <div class="nav-profile-placeholder">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            {% endif %}
+            
+            <a href="{% url 'logout' %}" class="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+        </div>
+    </header>
+
+
+    <!-- DASHBOARD CONTAINER -->
+    <main class="dashboard-container">
+
+        <!-- MESSAGES DISPLAY -->
+        {% if messages %}
+            <div class="messages-wrapper">
+                {% for message in messages %}
+                    <div style="padding: 14px 20px; border-radius: 10px; font-size: 14px; margin-bottom: 15px; {% if message.tags == 'error' %}background: rgba(255, 77, 77, 0.15); color: #ff6b6b; border: 1px solid rgba(255, 77, 77, 0.3);{% else %}background: rgba(121, 255, 178, 0.15); color: #79ffb2; border: 1px solid rgba(121, 255, 178, 0.3);{% endif %}">
+                        <i class="fa-solid {% if message.tags == 'error' %}fa-circle-exclamation{% else %}fa-circle-check{% endif %}" style="margin-right: 10px;"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- LEFT SIDE: PROFILE CARD -->
+        <section class="profile-card">
+            <div class="profile-avatar-container">
+                {% if user.profile_photo %}
+                    <img src="{{ user.profile_photo }}" alt="{{ user.full_name }}" class="profile-avatar">
+                {% else %}
+                    <div class="avatar-placeholder">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                {% endif %}
+                <div class="verified-badge" title="Verified Account">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+            </div>
+
+            <h2 class="user-name">{{ user.full_name|default:user.username }}</h2>
+            <p class="user-username">@{{ user.username }}</p>
+
+            <div class="info-list">
+                <div class="info-item">
+                    <i class="fa-regular fa-envelope"></i>
+                    <div>
+                        <span class="info-label">Email Address</span>
+                        <span class="info-val">{{ user.email }}</span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <span class="info-label">Mobile Number</span>
+                        <span class="info-val">{{ user.phone|default:"Not Provided" }}</span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <span class="info-label">Location</span>
+                        <span class="info-val">
+                            {% if user.location.panchayat %}{{ user.location.panchayat }}, {% endif %}
+                            {% if user.location.district %}{{ user.location.district }}, {% endif %}
+                            {{ user.location.state }}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-tractor"></i>
+                    <div>
+                        <span class="info-label">Farmer Type</span>
+                        <span class="info-val" style="text-transform: capitalize;">{{ user.farming.farmer_type|default:"Farmer" }}</span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-wheat-awn"></i>
+                    <div>
+                        <span class="info-label">Primary Crop</span>
+                        <span class="info-val" style="text-transform: capitalize;">{{ user.farming.primary_crop|default:"Not Specified" }}</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT SIDE: MAIN CONTENT -->
+        <section class="main-content">
+            <div class="welcome-banner">
+                <h1>Welcome to <span>AgriAI</span>, {{ user.full_name|default:user.username }}!</h1>
+                <p>Your account is fully verified. Explore government agricultural schemes, get AI crop recommendations, and connect with smart farming advisory tailored for your location in {{ user.location.district|default:user.location.state }}.</p>
+            </div>
+
+           
+<a href="{% url 'farmer_details' %}"
+   class="feature-link">
+
+    <div class="feature-card">
+        <i class="fa-solid fa-landmark"></i>
+
+        <h3>Government Schemes</h3>
+
+        <p>
+            Discover financial assistance, subsidies,
+            and government support customized for
+            {{ user.farming.primary_crop|default:"your crops" }}.
+        </p>
+
+        <span class="explore-link">
+            Explore Schemes →
+        </span>
+    </div>
+
+</a>
+
+                <div class="feature-card">
+                    <i class="fa-solid fa-robot"></i>
+                    <h3>AI Farm Assistant</h3>
+                    <p>Get real-time intelligent crop recommendations, disease detection, and yield optimization advice.</p>
+                </div>
+
+                <div class="feature-card">
+                    <i class="fa-solid fa-cloud-sun-rain"></i>
+                    <h3>Smart Weather Advisory</h3>
+                    <p>Localized weather alerts and precision irrigation schedules for {{ user.location.district|default:"your farm" }}.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+
+</html>

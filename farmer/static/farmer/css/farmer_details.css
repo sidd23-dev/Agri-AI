@@ -1,0 +1,286 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #071a12;
+    color: #f1fff7;
+    min-height: 100vh;
+}
+
+.navbar {
+    height: 75px;
+    padding: 0 5%;
+    background: #0c2118;
+    border-bottom: 1px solid #234334;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 700;
+    color: #72f5ae;
+}
+
+.back-btn {
+    text-decoration: none;
+    color: #80f5b5;
+    border: 1px solid #397452;
+    padding: 10px 18px;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: #17432d;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 45px auto;
+}
+
+.heading {
+    margin-bottom: 30px;
+}
+
+.tag {
+    display: inline-block;
+    color: #77f5ad;
+    background: #153c29;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.heading h1 {
+    font-size: clamp(27px, 4vw, 38px);
+    margin-bottom: 12px;
+}
+
+.heading p {
+    color: #a7c0b2;
+    line-height: 1.8;
+    max-width: 700px;
+}
+
+.progress-card {
+    background: #10291e;
+    padding: 20px;
+    border: 1px solid #294b38;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    color: #c6ddcf;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+#progressText {
+    color: #72f5ae;
+    font-weight: 600;
+}
+
+.progress-track {
+    height: 8px;
+    background: #233e30;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0%;
+    background: #65eca2;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.form-card {
+    background: #10271d;
+    border: 1px solid #294b38;
+    padding: 30px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    transition: 0.3s;
+}
+
+.form-card:hover {
+    border-color: #3d7655;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-bottom: 28px;
+}
+
+.section-title > span {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #174b30;
+    color: #7cf5ae;
+    font-weight: 700;
+}
+
+.section-title h2 {
+    font-size: 19px;
+    margin-bottom: 4px;
+}
+
+.section-title p {
+    color: #91ac9b;
+    font-size: 12px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 23px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.field label {
+    font-size: 13px;
+    color: #d8e9de;
+    font-weight: 500;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    height: 49px;
+    padding: 0 14px;
+    background: #091d14;
+    color: #eafff1;
+    border: 1px solid #355542;
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: #70efaa;
+    box-shadow: 0 0 0 3px #70efaa18;
+}
+
+.field input::placeholder {
+    color: #708879;
+}
+
+.field select option {
+    background: #10271d;
+    color: white;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.submit-area {
+    text-align: center;
+    padding: 25px 0;
+}
+
+.submit-area p {
+    color: #91ac9b;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.submit-area button {
+    background: #65e9a0;
+    color: #062015;
+    border: none;
+    border-radius: 10px;
+    padding: 16px 35px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-area button:hover {
+    background: #8affbb;
+    transform: translateY(-2px);
+}
+
+.submit-area button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #234334;
+    color: #789584;
+    font-size: 12px;
+}
+
+@media (max-width: 650px) {
+
+    .container {
+        width: 93%;
+        margin: 25px auto;
+    }
+
+    .navbar {
+        padding: 0 4%;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .form-card {
+        padding: 20px 16px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .section-title h2 {
+        font-size: 17px;
+    }
+
+    .submit-area button {
+        width: 100%;
+    }
+}

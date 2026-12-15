@@ -89,7 +89,7 @@
 
             <span id="userEmail">
 
-                farmer@example.com
+                {{ email|default:"farmer@example.com" }}
 
             </span>
 
@@ -101,6 +101,18 @@
         <form method="POST">
 
             {% csrf_token %}
+
+            <!-- MESSAGES -->
+            {% if messages %}
+                <div class="messages-container">
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }}">
+                            <i class="fa-solid {% if message.tags == 'error' %}fa-circle-exclamation{% else %}fa-circle-check{% endif %}"></i>
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
 
 
             <label>
@@ -188,17 +200,21 @@
 
             </p>
 
-            <button
-                type="button"
-                class="resend-btn">
+            <form method="POST" action="{% url 'resend_otp' %}" style="display: inline;">
+                {% csrf_token %}
+                <button
+                    type="submit"
+                    class="resend-btn">
 
-                <i class="fa-solid fa-rotate-right"></i>
+                    <i class="fa-solid fa-rotate-right"></i>
 
-                Resend OTP
+                    Resend OTP
 
-            </button>
+                </button>
+            </form>
 
         </div>
+
 
 
         <!-- Timer -->

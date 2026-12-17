@@ -467,18 +467,62 @@
 
 </a>
 
-                <div class="feature-card">
-                    <i class="fa-solid fa-robot"></i>
-                    <h3>AI Farm Assistant</h3>
-                    <p>Get real-time intelligent crop recommendations, disease detection, and yield optimization advice.</p>
-                </div>
+<a href="{% url 'ai_chat' %}" class="feature-link">
+    <div class="feature-card">
+        <i class="fa-solid fa-robot"></i>
+        <h3>AI Farm Assistant</h3>
+        <p>
+            Chat with AgriAI for crop recommendations,
+            farming guidance, and agricultural support.
+        </p>
+        <span class="explore-link">Start AI Chat →</span>
+    </div>
+</a>
 
-                <div class="feature-card">
-                    <i class="fa-solid fa-cloud-sun-rain"></i>
-                    <h3>Smart Weather Advisory</h3>
-                    <p>Localized weather alerts and precision irrigation schedules for {{ user.location.district|default:"your farm" }}.</p>
-                </div>
-            </div>
+
+
+               
+<div class="features-grid">
+
+    <!-- Government Schemes -->
+    <a href="{% url 'farmer_details' %}" class="feature-link">
+        <div class="feature-card">
+            <i class="fa-solid fa-landmark"></i>
+            <h3>Government Schemes</h3>
+            <p>
+                Discover financial assistance, subsidies,
+                and government support customized for
+                {{ user.farming.primary_crop|default:"your crops" }}.
+            </p>
+            <span class="explore-link">Explore Schemes →</span>
+        </div>
+    </a>
+
+    <!-- AI Farm Assistant -->
+    <a href="/ai-chat/" class="feature-link">
+        <div class="feature-card">
+            <i class="fa-solid fa-robot"></i>
+            <h3>AI Farm Assistant</h3>
+            <p>
+                Chat with AgriAI for crop recommendations,
+                farming guidance, and agricultural support.
+            </p>
+            <span class="explore-link">Start AI Chat →</span>
+        </div>
+    </a>
+
+    <!-- Weather Advisory -->
+    <div class="feature-card">
+        <i class="fa-solid fa-cloud-sun-rain"></i>
+        <h3>Smart Weather Advisory</h3>
+        <p>
+            Localized weather alerts and precision irrigation
+            schedules for {{ user.location.district|default:"your farm" }}.
+        </p>
+    </div>
+
+</div>
+
         </section>
 
     </main>

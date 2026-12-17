@@ -1,0 +1,188 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriAI - Smart Assistant</title>
+
+    <link rel="stylesheet"
+          href="{% static 'farmer/css/ai_chat.css' %}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+            <span>Agri<span class="brand-highlight">AI</span></span>
+        </div>
+
+        <button class="new-chat-btn" id="newChatBtn">
+            <i class="fa-solid fa-plus"></i>
+            New Chat
+        </button>
+
+        <div class="history-section">
+            <p class="section-heading">YOUR CONVERSATIONS</p>
+
+            <div class="history-list" id="historyList">
+                <div class="empty-history">
+                    <i class="fa-regular fa-comments"></i>
+                    <p>Your conversations will appear here.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-bottom">
+            <a href="{% url 'dashboard' %}" class="sidebar-link">
+                <i class="fa-solid fa-house"></i>
+                <span>Back to Dashboard</span>
+            </a>
+
+            <div class="sidebar-footer">
+                <i class="fa-solid fa-seedling"></i>
+                <span>Growing smarter agriculture</span>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="main-content">
+
+        <!-- Top Header -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-btn" id="menuBtn"
+                        aria-label="Toggle sidebar">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h2>Smart Agricultural Assistant</h2>
+                    <p><span class="status-dot"></span> Your farming companion</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <select id="languageSelect" aria-label="Select language">
+                    <option value="English">English</option>
+                    <option value="Malayalam">മലയാളം</option>
+                </select>
+
+                <div class="assistant-avatar">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- Chat Content -->
+        <section class="chat-area" id="chatArea">
+
+            <!-- Welcome Screen -->
+            <div class="welcome-screen" id="welcomeScreen">
+
+                <div class="welcome-icon">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+
+                <p class="welcome-label">WELCOME TO AGRIAI</p>
+
+                <h1>Your Smart Farming<br>
+                    <span>Assistant</span>
+                </h1>
+
+                <p class="welcome-description">
+                    Ask me anything about agricultural schemes, government
+                    subsidies, farming support and application procedures.
+                </p>
+
+                <div class="suggestion-heading">
+                    <i class="fa-regular fa-lightbulb"></i>
+                    Try asking me
+                </div>
+
+                <div class="suggestion-grid">
+
+                    <button class="suggestion-card"
+                            data-question="What government schemes are available for farmers?">
+                        <i class="fa-solid fa-landmark"></i>
+                        <span>Government Schemes</span>
+                        <small>Explore available schemes</small>
+                    </button>
+
+                    <button class="suggestion-card"
+                            data-question="How can I check my eligibility for agricultural subsidies?">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Scheme Eligibility</span>
+                        <small>Check eligibility requirements</small>
+                    </button>
+
+                    <button class="suggestion-card"
+                            data-question="What documents are required to apply for agricultural schemes?">
+                        <i class="fa-solid fa-file-lines"></i>
+                        <span>Required Documents</span>
+                        <small>Know what documents you need</small>
+                    </button>
+
+                    <button class="suggestion-card"
+                            data-question="What subsidies are available for farming equipment?">
+                        <i class="fa-solid fa-tractor"></i>
+                        <span>Farm Subsidies</span>
+                        <small>Find farming assistance</small>
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- Messages appear here -->
+            <div class="messages-container" id="messagesContainer"></div>
+
+        </section>
+
+        <!-- Message Input -->
+        <footer class="chat-footer">
+
+            <div class="input-wrapper">
+
+                <textarea
+                    id="messageInput"
+                    placeholder="Ask anything about farming..."
+                    rows="1"
+                    aria-label="Type your message"></textarea>
+
+                <button id="sendBtn" class="send-btn"
+                        aria-label="Send message">
+                    <i class="fa-solid fa-arrow-up"></i>
+                </button>
+
+            </div>
+
+            <p class="disclaimer">
+                <i class="fa-solid fa-circle-info"></i>
+                Always verify scheme eligibility and details through official government sources.
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{% static 'farmer/js/ai_chat.js' %}"></script>
+
+</body>
+</html>

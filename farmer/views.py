@@ -311,3 +311,9 @@ def logout_view(request):
 
 def farmer_details(request):
     return render(request, 'farmer/farmer_details.html')
+
+def ai_chat_view(request):
+    if not request.session.get('username'):
+        return redirect('login')
+
+    return render(request, 'farmer/ai_chat.html')

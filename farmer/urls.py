@@ -1,7 +1,9 @@
-﻿from django.urls import path
+
+from django.urls import path
 from . import views
 
 urlpatterns = [
+    path('profile/', views.profile_view, name='profile'),
     path('farmer-details/', views.farmer_details, name='farmer_details'),
     path('ai-chat/', views.ai_chat_view, name='ai_chat'),
     path('', views.login_view, name='login'),

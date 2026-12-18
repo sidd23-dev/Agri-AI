@@ -1,0 +1,145 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0b1510;
+    color: #e8f5ed;
+    font-family: Arial, sans-serif;
+    padding: 35px 15px;
+}
+
+.profile-container {
+    max-width: 750px;
+    margin: auto;
+    background: #122019;
+    padding: 35px;
+    border-radius: 18px;
+    border: 1px solid #263d30;
+}
+
+.back-link {
+    color: #79ffb2;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+h1 {
+    color: #79ffb2;
+    margin-top: 25px;
+    font-size: 30px;
+}
+
+.subtitle {
+    color: #9aafa2;
+    margin: 8px 0 30px;
+}
+
+h2 {
+    color: #79ffb2;
+    font-size: 19px;
+    margin: 30px 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #294334;
+}
+
+label {
+    display: block;
+    margin: 16px 0 8px;
+    color: #c8d9ce;
+    font-size: 14px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 13px;
+    background: #0b1510;
+    border: 1px solid #34513f;
+    border-radius: 8px;
+    color: white;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus,
+select:focus {
+    border-color: #79ffb2;
+}
+
+input[readonly] {
+    color: #91a397;
+    cursor: not-allowed;
+}
+
+.photo-section {
+    text-align: center;
+    margin: 20px 0 30px;
+}
+
+.photo-section img,
+.photo-placeholder {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 15px;
+    display: block;
+    border: 3px solid #79ffb2;
+}
+
+.photo-placeholder {
+    background: #203c2b;
+    font-size: 45px;
+    line-height: 99px;
+}
+
+.photo-section input {
+    max-width: 300px;
+    margin: 12px auto;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 30px;
+    background: #79ffb2;
+    color: #0b1510;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #54e995;
+}
+
+.message {
+    background: #203c2b;
+    padding: 12px;
+    border-radius: 7px;
+    margin: 10px 0;
+    color: #79ffb2;
+}
+
+.security-note {
+    color: #91a397;
+    font-size: 12px;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .profile-container {
+        padding: 22px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+}

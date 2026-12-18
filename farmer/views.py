@@ -317,3 +317,75 @@ def ai_chat_view(request):
         return redirect('login')
 
     return render(request, 'farmer/ai_chat.html')
+
+def profile_view(request):
+    username = request.session.get('username')
+
+    if not username:
+        messages.warning(request, "Please log in first.")
+        return redirect('login')
+
+    user = users_collection.find_one({"username": username})
+
+    if not user:
+        request.session.flush()
+        return redirect('login')
+
+    if request.method == 'POST':
+        full_name = request.POST.get('full_name', '').strip()
+        email = request.POST.get('email', '').strip().lower()
+        phone = request.POST.get('phone', '').strip()
+        state = request.POST.get('state', '').strip()
+        district = request.POST.get('district', '').strip()
+        panchayat = request.POST.get('panchayat', '').strip()
+        farmer_type = request.POST.get('farmer_type', '').strip()
+        primary_crop = request.POST.get('primary_crop', '').strip()
+
+        existing_email = users_collection.find_one({
+            "email": email,
+            "_id": {"$ne": user["_id"]}
+        })
+
+        if existing_email:
+            messages.error(request, "This email is already used by another account.")
+            return redirect('profile')
+
+        update_data = {
+            "full_name": full_name,
+            "email": email,
+            "phone": phone,
+            "location.state": state,
+            "location.district": district,
+            "location.panchayat": panchayat,
+            "farming.farmer_type": farmer_type,
+            "farming.primary_crop": primary_crop
+        }
+
+        if request.FILES.get('profile_photo'):
+            photo = request.FILES['profile_photo']
+            ext = os.path.splitext(photo.name)[1].lower()
+
+            if ext not in ['.jpg', '.jpeg', '.png', '.webp']:
+                messages.error(request, "Please upload a JPG, PNG or WEBP image.")
+                return redirect('profile')
+
+            upload_dir = os.path.join(settings.MEDIA_ROOT, 'profile_photos')
+            os.makedirs(upload_dir, exist_ok=True)
+
+            filename = f"user_{username}_{uuid.uuid4().hex[:8]}{ext}"
+            fs = FileSystemStorage(
+                location=upload_dir,
+                base_url='/media/profile_photos/'
+            )
+            saved_filename = fs.save(filename, photo)
+            update_data["profile_photo"] = f"/media/profile_photos/{saved_filename}"
+
+        users_collection.update_one(
+            {"_id": user["_id"]},
+            {"$set": update_data}
+        )
+
+        messages.success(request, "Your profile has been updated successfully.")
+        return redirect('profile')
+
+    return render(request, 'farmer/profile.html', {'user': user})

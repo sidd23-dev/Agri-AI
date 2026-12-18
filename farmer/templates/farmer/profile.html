@@ -1,0 +1,97 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | AgriAI</title>
+    <link rel="stylesheet" href="{% static 'farmer/css/profile.css' %}">
+</head>
+<body>
+
+<div class="profile-container">
+    <a href="{% url 'dashboard' %}" class="back-link">← Back to Dashboard</a>
+
+    <h1>My Profile</h1>
+    <p class="subtitle">View and update your farmer details</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="photo-section">
+            {% if user.profile_photo %}
+                <img src="{{ user.profile_photo }}" alt="Profile photo">
+            {% else %}
+                <div class="photo-placeholder">👤</div>
+            {% endif %}
+            <label>Change Profile Photo</label>
+            <input type="file" name="profile_photo" accept="image/*">
+        </div>
+
+        <h2>Personal Details</h2>
+
+        <label>Full Name</label>
+        <input type="text" name="full_name" value="{{ user.full_name }}" required>
+
+        <label>Username</label>
+        <input type="text" value="{{ user.username }}" readonly>
+
+        <label>Email</label>
+        <input type="email" value="{{ user.email }}" readonly>
+
+        <label>Mobile Number</label>
+        <input type="tel" name="phone" value="{{ user.phone }}" required>
+
+        <h2>Location Details</h2>
+
+        <label>State</label>
+        <select name="state" required>
+            {% for state in states %}
+                <option value="{{ state }}" {% if user.location.state == state %}selected{% endif %}>{{ state }}</option>
+            {% empty %}
+                <option value="{{ user.location.state }}" selected>{{ user.location.state }}</option>
+            {% endfor %}
+        </select>
+
+        <label>District</label>
+        <input type="text" name="district" value="{{ user.location.district }}" required>
+
+        <label>Village / Panchayat</label>
+        <input type="text" name="panchayat" value="{{ user.location.panchayat }}" required>
+
+        <h2>Farming Details</h2>
+
+        <label>Farmer Type</label>
+        <select name="farmer_type" required>
+            <option value="farmer" {% if user.farming.farmer_type == 'farmer' %}selected{% endif %}>Farmer</option>
+            <option value="tenant" {% if user.farming.farmer_type == 'tenant' %}selected{% endif %}>Tenant Farmer</option>
+            <option value="agricultural_worker" {% if user.farming.farmer_type == 'agricultural_worker' %}selected{% endif %}>Agricultural Worker</option>
+        </select>
+
+        <label>Primary Crop</label>
+        <select name="primary_crop" required>
+            <option value="rice" {% if user.farming.primary_crop == 'rice' %}selected{% endif %}>Rice</option>
+            <option value="coconut" {% if user.farming.primary_crop == 'coconut' %}selected{% endif %}>Coconut</option>
+            <option value="rubber" {% if user.farming.primary_crop == 'rubber' %}selected{% endif %}>Rubber</option>
+            <option value="banana" {% if user.farming.primary_crop == 'banana' %}selected{% endif %}>Banana</option>
+            <option value="vegetables" {% if user.farming.primary_crop == 'vegetables' %}selected{% endif %}>Vegetables</option>
+            <option value="other" {% if user.farming.primary_crop == 'other' %}selected{% endif %}>Other</option>
+        </select>
+
+        <button type="submit">Save Changes</button>
+    </form>
+
+    <p class="security-note">
+        Username and email are read-only here. Password changes should use a separate secure form.
+    </p>
+</div>
+
+</body>
+</html>
